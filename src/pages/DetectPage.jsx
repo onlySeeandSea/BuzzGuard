@@ -117,7 +117,7 @@ export default function DetectPage() {
             <SceneControls apiRef={apiRef} onReset={() => setNonce((n) => n + 1)} fullscreenTarget={viewport} />
           </div>
 
-          <div className="glass absolute bottom-3 left-3 right-3 rounded-2xl px-3 py-2 text-[11.5px] leading-snug text-bone-300 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-[620px]">
+          <div className="glass absolute bottom-4 left-4 hidden max-w-[620px] rounded-2xl px-3 py-2 text-[11.5px] leading-snug text-bone-300 sm:block">
             <Info className="mr-1.5 inline h-3.5 w-3.5 text-buzz-300" />
             Sound, wingbeat frequencies and CNN scores here are simulated for illustration — they are not results. The processing chain (8 kHz, band-pass, 2-s windows every second, 64-band log-mel, threshold, 2-of-3 rule, CSV) follows Chapter 3. Hearing range is set to {AUDIBLE_RANGE} m; the study will measure the real one. Insects drawn enlarged.
           </div>
@@ -161,6 +161,10 @@ export default function DetectPage() {
             </div>
           </div>
 
+          <p className="rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2 text-[11px] leading-snug text-bone-400 sm:hidden">
+            <Info className="mr-1 inline h-3.5 w-3.5 text-buzz-300" />
+            Sound and CNN scores are simulated for illustration, not results. The processing chain follows Chapter 3.
+          </p>
           <Card kicker="Trial setup" title="What is in the enclosure">
             <label className="block">
               <div className="flex justify-between text-[12px] text-bone-200">
